@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "groupsets": [
+    {"brand": "Shimano", "name": "Ultegra R8100", "speeds": 12, "electronic": false},
+    {"brand": "Shimano", "name": "Dura-Ace R9100", "speeds": 11, "electronic": false},
+    {"brand": "Shimano", "name": "GRX RX810", "speeds": 11, "electronic": false},
+    {"brand": "Shimano", "name": "GRX Di2 RX815", "speeds": 11, "electronic": true},
+    {"brand": "SRAM", "name": "Rival AXS XPLR", "speeds": 12, "electronic": true},
+    {"brand": "SRAM", "name": "Force AXS XPLR", "speeds": 12, "electronic": true}
+  ],
+  "tires": [
+    {"brand": "Schwalbe", "name": "Pro One TLE"},
+    {"brand": "Pirelli", "name": "P Zero Race TLR"},
+    {"brand": "Vittoria", "name": "Corsa Pro"},
+    {"brand": "Michelin", "name": "Power Cup"},
+    {"brand": "Continental", "name": "Aero 111"}
+  ]
+}
