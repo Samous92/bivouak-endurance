@@ -6,8 +6,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 MAT = os.path.join(HERE, "..", "Material", "Bivouak")
 SRC = os.path.expanduser("~/mnt/EnduroHub²/EnduroHub/UserGuide.swift")
 IMG = os.path.join(HERE, "img"); os.makedirs(IMG, exist_ok=True)
-CONTACT = "bivouakendurance@outlook.com"
-BETA_HREF = "mailto:" + CONTACT + "?subject=Je%20veux%20%C3%AAtre%20b%C3%AAta-testeur%20de%20Bivouak%20Endurance&body=Bonjour%2C%0A%0AJe%20voudrais%20faire%20partie%20des%20b%C3%AAta-testeurs%20de%20Bivouak%20Endurance%20%28TestFlight%29.%0A%0AMon%20pr%C3%A9nom%20%3A%0AMon%20mod%C3%A8le%20d%27iPhone%20%3A%0AMon%20sport%20principal%20%3A%0AL%27adresse%20e-mail%20de%20mon%20identifiant%20Apple%20%28pour%20recevoir%20l%27invitation%29%20%3A%0A%0AJ%27ai%20lu%20et%20j%27accepte%20la%20charte%20du%20b%C3%AAta-testeur%20%28https%3A//samous92.github.io/bivouak-endurance/beta.html%29.%20En%20r%C3%A9sum%C3%A9%20%3A%0A-%20version%20de%20test%20fournie%20en%20l%27%C3%A9tat%2C%20avec%20des%20erreurs%20possibles%20%3B%0A-%20b%C3%A9n%C3%A9volat%20%3A%20aucune%20r%C3%A9mun%C3%A9ration%20ni%20droit%20sur%20l%27application%2C%20son%20code%20ou%20ses%20revenus%20%3B%0A-%20mes%20retours%20peuvent%20%C3%AAtre%20utilis%C3%A9s%20librement%20%3B%0A-%20je%20ne%20diffuse%20rien%20avant%20la%20sortie%20officielle%20%3B%0A-%20en%20%C3%A9change%2C%20j%27aurai%20acc%C3%A8s%20gratuitement%20%C3%A0%20la%20version%20d%C3%A9finitive%20%3B%0A-%20mon%20adresse%20ne%20sert%20qu%27%C3%A0%20l%27invitation%20TestFlight.%0A%0AMerci%20%21"
+CONTACT = "contact@bivouakendurance.com"
+BETA_HREF = "mailto:" + CONTACT + "?subject=Je%20veux%20%C3%AAtre%20b%C3%AAta-testeur%20de%20Bivouak%20Endurance&body=Bonjour%2C%0A%0AJe%20voudrais%20faire%20partie%20des%20b%C3%AAta-testeurs%20de%20Bivouak%20Endurance%20%28TestFlight%29.%0A%0AMon%20pr%C3%A9nom%20%3A%0AMon%20mod%C3%A8le%20d%27iPhone%20%3A%0AMon%20sport%20principal%20%3A%0AL%27adresse%20e-mail%20de%20mon%20identifiant%20Apple%20%28pour%20recevoir%20l%27invitation%29%20%3A%0A%0AJ%27ai%20lu%20et%20j%27accepte%20la%20charte%20du%20b%C3%AAta-testeur%20%28https%3A//bivouakendurance.com/beta.html%29.%20En%20r%C3%A9sum%C3%A9%20%3A%0A-%20version%20de%20test%20fournie%20en%20l%27%C3%A9tat%2C%20avec%20des%20erreurs%20possibles%20%3B%0A-%20b%C3%A9n%C3%A9volat%20%3A%20aucune%20r%C3%A9mun%C3%A9ration%20ni%20droit%20sur%20l%27application%2C%20son%20code%20ou%20ses%20revenus%20%3B%0A-%20mes%20retours%20peuvent%20%C3%AAtre%20utilis%C3%A9s%20librement%20%3B%0A-%20je%20ne%20diffuse%20rien%20avant%20la%20sortie%20officielle%20%3B%0A-%20en%20%C3%A9change%2C%20j%27aurai%20acc%C3%A8s%20gratuitement%20%C3%A0%20la%20version%20d%C3%A9finitive%20%3B%0A-%20mon%20adresse%20ne%20sert%20qu%27%C3%A0%20l%27invitation%20TestFlight.%0A%0AMerci%20%21"
 
 # ---------- images ----------
 def save(src, dst, w, q=82, crop=None):
@@ -68,6 +68,11 @@ shot("PUB_coachportrait.png", "shot-coachportrait.jpg")
 shot("PUB_carte.png", "shot-carte.jpg", w=760)
 shot("PUB_pdfsemaine.png", "shot-pdfsemaine.jpg", w=1100)
 shot("PUB_accueil.png", "shot-tableau.jpg")
+# captures du 5 décembre 2026 (profil de démonstration)
+_NEW = {"8705":"bienvenue","8706":"demarrage","8710":"coursesconnues","8711":"nouvelobjectif","8712":"relier","8713":"autresfacons","8714":"decouverte","8716":"accueil2","8717":"velo2","8718":"objectifsport","8719":"guidecourse","8720":"ficheobjectif","8721":"statsvelo","8722":"widgetchecklist"}
+STATUSBAR |= {"shot-%s.jpg" % v for v in _NEW.values()}
+for _k, _v in _NEW.items():
+    shot("NEW_%s.png" % _k, "shot-%s.jpg" % _v)
 shot("PUB_bvman.png", "shot-objectif.jpg", crop=(0, 0.112, 1, 0.99))
 
 # ---------- guide ----------
@@ -114,7 +119,7 @@ def page(fname, title, body, desc="", cls=""):
     return f"""<!doctype html>
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{html.escape(title)} · Bivouak Endurance</title>
+<title>{html.escape(title) if title.startswith("Bivouak Endurance") else html.escape(title) + " · Bivouak Endurance"}</title>
 <meta name="description" content="{html.escape(desc or 'Bivouak Endurance : l’application iPhone qui rassemble entraînement, forme, matériel et courses pour la course à pied, le trail, le vélo, la natation et le triathlon. Sans compte, sans cloud.')}">
 <link rel="icon" type="image/png" href="img/favicon.png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="stylesheet" href="style.css"></head>
@@ -146,6 +151,29 @@ SHOTS = {'plan':('shot-plan.jpg','Le plan de la semaine, en grille'),'seances':(
 for _b in BRICKS:
     if _b['id'] in SHOTS: _b['shot'], _b['shotAlt'] = SHOTS[_b['id']]
     _b['more'] = MORE.get(_b['id'], [])
+# nouveautés de décembre 2026 : fonctions nommées et captures
+def _add(bid, items=(), more=()):
+    for _b in BRICKS:
+        if _b['id'] == bid:
+            _b['items'] += [dict(t=t, p=p, l=l) for t, p, l in items]
+            _b['more'] = list(more) + _b.get('more', [])
+_add('plan',
+  [("Démarrage rapide ou réglage complet", "Au premier lancement, tu choisis : environ une minute (prénom, niveau, point de départ) puis Bivouak te guide pas à pas, ou « Je règle tout maintenant » pour objectif, plan, matériel et montre en 5 à 10 minutes. Rien n’est définitif.", ["Seul le prénom est obligatoire", "Tout se règle ensuite dans le profil"]),
+   ("Préremplir avec le guide de la course", "Donne le guide de l’athlète (PDF) ou le lien de la page « infos pratiques » : Bivouak en tire horaires, barrières et rappels. Rien n’est créé sans ton accord, et la lecture avancée reste sur ton iPhone.", ["Une lecture avancée de l’iPhone, plus complète mais plus lente (1 à 5 minutes)", "Aucune donnée n’est envoyée en ligne"]),
+   ("Courses connues", "Après la discipline et le format, une liste de courses connues te fait gagner du temps. Ta course n’y est pas ? Tu la renseignes à la main en quelques minutes.", ["Recherche par nom ou par ville", "Les dates sont à vérifier auprès de l’organisateur"])],
+  [['shot-bienvenue.jpg','Bienvenue au Bivouak : ton objectif, ton plan, ta montre'],['shot-demarrage.jpg','Démarrage rapide ou réglage complet'],['shot-coursesconnues.jpg','Les courses connues, filtrées par format'],['shot-guidecourse.jpg','Préremplir la course avec le guide de l’athlète ou un lien'],['shot-objectifsport.jpg','Objectif et sport : ton compte à rebours et tes repères']])
+_add('jour-j',
+  [("La fiche de ton objectif", "La course, ton dossier personnel, la logistique et le jour J réunis au même endroit : départ, sas et barrières horaires, particularités, parcours, inscription et dossard, temps visés, fiche d’allure, nutrition, rappels et checklists.", [])],
+  [['shot-ficheobjectif.jpg','La fiche d’un objectif, de la course au jour J']])
+_add('seances',
+  [("Relier ma montre en trois gestes", "Bivouak passe par Intervals.icu, un partenaire qui parle à Garmin, Polar, COROS, Suunto, Wahoo, Strava… : tu crées ton compte (gratuit), tu relies ta montre, puis tu te connectes d’un seul toucher. Sans compte, tu importes tes fichiers .fit ou .gpx.", ["Récupération directe Garmin pour lire tes sorties (sans envoi de séances vers la montre)", "Mode Apple Watch"]),
+   ("Puissance au kilo", "Sur une sortie à vélo, la puissance moyenne et la puissance normalisée sont aussi données en W/kg, d’après ton poids du jour.", [])],
+  [['shot-relier.jpg','Relier ma montre en trois gestes'],['shot-autresfacons.jpg','Autres façons : importer des fichiers, Garmin direct, Apple Watch'],['shot-statsvelo.jpg','Les statistiques d’une sortie, puissance au kilo comprise']])
+_add('materiel', [], [['shot-velo2.jpg','Mon vélo : photo, kilométrage, composants et leurs rappels']])
+_add('quotidien',
+  [("Parcours de découverte", "Sur le tableau de bord, une checklist te propose la prochaine étape : relier ta montre, faire ta première sauvegarde, générer ton plan, enregistrer ta première activité, donner ton ressenti. Rien d’obligatoire : tu peux sauter une étape.", []),
+   ("Widget Checklist", "Une liste de ta course (sac T1, matériel obligatoire…) : tu coches directement depuis l’écran d’accueil.", [])],
+  [['shot-decouverte.jpg','Ton parcours de découverte, étape par étape'],['shot-accueil2.jpg','Le tableau de bord : ta semaine et le débrief du jour'],['shot-widgetchecklist.jpg','Le widget Checklist : choisis la liste à afficher']])
 BRICK_META = json.loads(r'''[{"id": "plan", "ico": "📅", "title": "Un plan pour ton objectif", "teaser": "10 km, marathon, trail, triathlon : choisis ta course et ta date.", "wide": false}, {"id": "seances", "ico": "⏱️", "title": "Ta séance du jour", "teaser": "Home trainer, GPS, import de tes sorties.", "wide": false}, {"id": "jour-j", "ico": "🏁", "title": "Ton jour J, rien oublié", "teaser": "Dossard, trajets, hébergement, nutrition, checklists.", "wide": false}, {"id": "materiel", "ico": "🎒", "title": "Ton matériel, de la pièce au reçu", "teaser": "Vélos, chaussures, entretien, garanties, budget, nutrition.", "wide": false}, {"id": "souvenirs", "ico": "🏆", "title": "Ton palmarès et tes souvenirs", "teaser": "Courses, photos, vidéos, images à partager.", "wide": false}, {"id": "quotidien", "ico": "📱", "title": "Au quotidien", "teaser": "Widgets, cloche, recherche, thèmes, mascotte.", "wide": false}, {"id": "donnees", "ico": "🔒", "title": "Tes données restent chez toi", "teaser": "Pas de compte, pas de pub, sauvegarde chiffrée.", "wide": true}, {"id": "limites", "ico": "ℹ️", "title": "Ce que Bivouak ne fait pas (encore)", "teaser": "Communauté, Apple Santé, anglais.", "wide": true}]''')
 brick_tiles = "".join(f'<a class="tile brick{" wide" if m.get("wide") else ""}" href="fonctionnalites.html#{m["id"]}"><div class="ico">{m["ico"]}</div><strong>{m["title"]}</strong><span>{m["teaser"]}</span></a>' for m in BRICK_META)
 
@@ -205,12 +233,12 @@ index = f"""
 <h2>Sans compte, sans cloud, sans pub</h2>
 <p>Pas de compte, pas de serveur Bivouak, pas de publicité, aucun outil de mesure d’audience. Tes séances, tes photos et tes documents sont enregistrés sur ton iPhone. Les connexions facultatives (Intervals.icu, Garmin, météo Apple) ne servent que si tu les actives.</p>
 <p><a class="ghost" href="confidentialite.html">Lire la politique de confidentialité</a></p></div></section>
-<section class="wrap band thanks"><h2>Merci à Intervals.icu</h2>
-<p class="sub">Bivouak s’appuie sur <a href="https://intervals.icu" rel="noopener" target="_blank">Intervals.icu</a> pour importer tes activités et envoyer tes séances vers ta montre. C’est un service indépendant que nous utilisons nous-mêmes, et nous lui sommes très reconnaissants : merci à son créateur et à sa communauté. Bivouak Endurance reste indépendante et n’a aucun partenariat avec lui. <a href="connexions.html">Voir les connexions</a>.</p></section>
+<section class="wrap band thanks"><h2>Compatible Intervals.icu</h2>
+<p class="sub">Pour relier Coros, Polar, Suunto, Wahoo, Zwift ou Strava, Bivouak se connecte à <a href="https://intervals.icu" rel="noopener" target="_blank">Intervals.icu</a> : tes sorties arrivent, tes séances partent vers ta montre, et tu peux même y bâtir tes séances puis les importer. <strong>Mais Bivouak fonctionne très bien sans lui</strong> : c’est un coup de pouce facultatif, pas une condition. C’est un service indépendant que nous utilisons nous-mêmes, et nous lui sommes très reconnaissants. Bivouak Endurance reste indépendante et n’a aucun partenariat avec lui. <a href="connexions.html#intervals">Pourquoi ce choix, et ce que ça apporte</a>.</p></section>
 <section class="wrap band center"><img class="appicon" src="img/icon.png" alt="Icône Bivouak Endurance" width="120" height="120">
 <h2>Pose ton sac.</h2><p class="sub">Bivouak Endurance arrive sur l’App Store.</p><div class="cta c">{APPSTORE}</div></section>
 """
-write("index.html", page("index.html", "Application d’entraînement en endurance", index, cls="home"))
+write("index.html", page("index.html", "Bivouak Endurance · Application d’entraînement en endurance", index, cls="home"))
 
 # ---------- fonctionnalités ----------
 fbody = """<section class="pagehead" style="--bg:url(img/band-sunrise.jpg)"><div class="wrap"><h1>Fonctionnalités</h1><p class="lead">Choisis une brique, puis une fonction. Le détail complet se trouve dans le mode d’emploi.</p></div></section>
@@ -262,7 +290,7 @@ write("mode-emploi.html", page("mode-emploi.html", "Mode d’emploi", mbody))
 # ---------- confidentialité ----------
 priv = f"""<section class="pagehead"><div class="wrap"><h1>Politique de confidentialité</h1><p class="lead">En une phrase : tes données restent sur ton iPhone.</p></div></section>
 <div class="wrap legal">
-<p class="muted">Dernière mise à jour : 26 novembre 2026. <strong>Version provisoire</strong> à relire avant la publication.</p>
+<p class="muted">Dernière mise à jour : 28 novembre 2026.</p>
 <h2>1. Qui sommes-nous</h2><p>Bivouak Endurance est une application iPhone d’entraînement en endurance. Contact : <a href="mailto:{CONTACT}">{CONTACT}</a>. Application créée et éditée par Samuel Forlot, à titre personnel.</p>
 <h2>2. Ce qui reste sur ton iPhone</h2><p>Bivouak Endurance n’a pas de compte utilisateur et n’envoie tes données à aucun serveur de l’éditeur : il n’y en a pas. Tout ce que tu saisis ou importes (profil, objectifs, plan, séances, activités et leurs tracés, matériel, budget, nutrition, documents, photos, vidéos, palmarès) est enregistré localement sur ton appareil. Nous n’avons aucun moyen d’y accéder, et nous n’utilisons ni publicité, ni outil de mesure d’audience, ni pistage.</p>
 <p>L’achat de l’application passe uniquement par l’App Store : Apple traite le paiement selon sa propre politique, et nous ne recevons aucune donnée personnelle sur toi.</p>
@@ -292,21 +320,21 @@ priv = f"""<section class="pagehead"><div class="wrap"><h1>Politique de confiden
 <h2>10. Enfants</h2><p>L’application ne s’adresse pas spécifiquement aux enfants et ne collecte aucune donnée à leur sujet.</p>
 <h2>11. Tes droits</h2><p>Comme nous ne détenons aucune de tes données, il n’y a rien à demander : tu les consultes, exportes et supprimes toi-même dans l’app. Pour toute question : <a href="mailto:{CONTACT}">{CONTACT}</a>. Tu peux aussi saisir la CNIL (cnil.fr).</p>
 <h2>12. Modifications</h2><p>Cette politique peut évoluer ; la date de mise à jour figure en haut de page.</p>
-<p class="note">⚠️ Ce texte est un projet rédigé à partir du fonctionnement de l’application. Il ne constitue pas un avis juridique et doit être relu et complété (coordonnées, hébergeur) avant publication.</p></div>"""
+</div>"""
 write("confidentialite.html", page("confidentialite.html", "Confidentialité", priv))
 
 # ---------- conditions ----------
 cond = f"""<section class="pagehead"><div class="wrap"><h1>Conditions d’utilisation &amp; mentions légales</h1></div></section>
-<div class="wrap legal"><p class="muted">Dernière mise à jour : 26 novembre 2026. <strong>Version provisoire.</strong></p>
-<h2>Mentions légales</h2><p>Éditeur et créateur : Samuel Forlot, à titre personnel. [Adresse postale à compléter avant la mise en vente.] Contact : <a href="mailto:{CONTACT}">{CONTACT}</a>. Directeur de la publication : Samuel Forlot. Hébergeur du site : GitHub Pages (GitHub, Inc., États-Unis).</p>
-<h2>Utilisation de l’application</h2><p>Bivouak Endurance est fournie telle quelle. Elle est distribuée par l’App Store, et ses conditions d’achat et de licence sont celles du contrat de licence standard d’Apple pour les applications. [Prix et modèle d’achat à compléter avant publication.]</p>
+<div class="wrap legal"><p class="muted">Dernière mise à jour : 28 novembre 2026.</p>
+<h2>Mentions légales</h2><p>Éditeur et créateur : Samuel Forlot, à titre personnel. Adresse : 3 rue Armand Silvestre, 92400 Courbevoie. Contact : <a href="mailto:{CONTACT}">{CONTACT}</a>. Directeur de la publication : Samuel Forlot. Hébergeur du site : GitHub Pages (GitHub, Inc., États-Unis).</p>
+<h2>Utilisation de l’application</h2><p>Bivouak Endurance est fournie telle quelle. Elle est distribuée par l’App Store, et ses conditions d’achat et de licence sont celles du contrat de licence standard d’Apple pour les applications. Le prix est indiqué sur la fiche de l’application dans l’App Store.</p>
 <h2>Pas un avis médical</h2><p>Les plans, conseils et messages produits par l’app viennent d’un moteur de règles écrites, pas d’un professionnel de santé. Bivouak Endurance n’est pas un dispositif médical. Ils ne remplacent ni un entraîneur, ni un médecin. Consulte un médecin avant de reprendre ou d’intensifier une pratique, et écoute ton corps. Un test d’effort chez un médecin du sport ou dans un centre spécialisé reste la meilleure façon de connaître tes vraies limites ; les valeurs que l’app estime pour toi sont volontairement prudentes et ne le remplacent pas. L’éditeur ne peut être tenu responsable d’une blessure ou d’un problème de santé.</p>
 <h2>Estimations</h2><p>Les calculs (charge, zones, empreinte carbone, budget, usure du matériel) et les informations du catalogue de courses sont des estimations ou des repères indicatifs : vérifie les détails d’une course auprès de son organisateur. Vérifie l’état de ton matériel, notamment pour la sécurité.</p>
 <h2>Ardoise de piscine et sécurité de ton téléphone</h2><p>L’ardoise de piscine est un tableau blanc d’entraînement : il affiche l’étape à nager et tu le valides à la main. Il n’est pas conçu pour être emporté dans l’eau. Il implique de poser ton téléphone au bord du bassin : ne le laisse jamais sans surveillance dans un lieu où aucune personne de confiance ne veille dessus (vestiaire, bord de bassin désert, lieu public), et protège-le des éclaboussures et des chutes. L’éditeur ne peut être tenu responsable de la perte, du vol ou de la détérioration de ton appareil. L’app te demande de confirmer cet avertissement avant la première séance.</p>
 <h2>Sauvegarde</h2><p>Tes données sont locales : pense à exporter régulièrement une sauvegarde, de préférence chiffrée. Si tu perds ton iPhone, ta sauvegarde ou son mot de passe, l’éditeur ne peut pas récupérer tes données.</p>
 <h2>Droit applicable</h2><p>Les présentes conditions sont régies par le droit français.</p>
 <h2>Propriété intellectuelle</h2><p>L’application, son nom, son identité visuelle et ses textes sont protégés. Les marques citées appartiennent à leurs propriétaires et ne signifient aucun partenariat.</p>
-<p class="note">⚠️ Texte provisoire, à faire relire avant publication.</p></div>"""
+</div>"""
 write("conditions.html", page("conditions.html", "Conditions & mentions légales", cond))
 
 
@@ -320,6 +348,14 @@ conn = f"""<section class="pagehead" style="--bg:url(img/band-sunrise.jpg)"><div
 <article class="card"><div class="ico">🧭</div><h3>Garmin Connect</h3><p><strong>Récupération de tes activités : oui.</strong> Tu crées une clé personnelle dans ton compte Garmin et Bivouak récupère tes sorties, directement de ton iPhone vers Garmin.</p><p class="small">Cela repose sur les autorisations que Garmin accorde aujourd’hui aux particuliers. Elles peuvent évoluer : l’app s’adaptera, et tu pourras toujours continuer sans.</p></article>
 <article class="card"><div class="ico">🔗</div><h3>Coros, Polar, Suunto, Wahoo, Zwift, Strava…</h3><p><strong>Via Intervals.icu.</strong> Ces marques n’ouvrent pas d’accès direct aux petites applications. Intervals.icu, une plateforme d’entraînement, propose gratuitement les passerelles : tu y relies ta marque, puis tu lui donnes ta clé personnelle dans Bivouak. Les séances partent vers ta montre, tes activités reviennent.</p><p class="small">Bivouak ne passe par aucun serveur à lui : l’échange se fait de ton iPhone vers Intervals.icu.</p></article>
 </div>
+<h2 id="intervals">Pourquoi Intervals.icu ? Ce que ça change pour toi</h2>
+<p><strong>Compatible Intervals.icu.</strong> Coros, Polar, Suunto, Wahoo, Zwift ou Strava n’ouvrent pas d’accès direct aux petites applications. Plutôt que de monter un serveur qui garderait tes données, Bivouak s’appuie sur Intervals.icu, une plateforme d’entraînement indépendante qui a déjà construit ces passerelles. Tout se passe entre ton iPhone et Intervals.icu.</p>
+<div class="devs">
+<article class="card"><div class="ico">🏕️</div><h3>Sans Intervals.icu</h3><p>Bivouak se suffit à lui-même : plan, séances, Tracker GPS, home trainer, saisie à la main, import de fichiers .fit, .gpx et .tcx, envoi direct vers l’Apple Watch, récupération des sorties Garmin Connect. Rien n’est bloqué, rien n’est « à moitié » sans compte.</p></article>
+<article class="card"><div class="ico">🔗</div><h3>Avec Intervals.icu</h3><p>Ta montre ou ton compteur d’une autre marque se relie : les sorties arrivent dans Bivouak, les séances prévues partent vers la montre, et le sommeil, la fréquence cardiaque de repos et la VFC peuvent s’afficher. Les séances déposées par ton coach dans Intervals.icu te sont aussi proposées.</p></article>
+<article class="card"><div class="ico">🔀</div><h3>La flexibilité</h3><p>Tu choisis ton chef d’orchestre : laisser Bivouak générer ton plan et l’envoyer vers Intervals.icu, ou bâtir tes séances ou ton plan dans Intervals.icu et les importer dans Bivouak. Les deux peuvent cohabiter, sans doublon.</p></article>
+</div>
+<p class="note"><strong>Pour ne pas être déçu à la première connexion :</strong> Intervals.icu est facultatif. Il demande un compte chez eux et une clé personnelle, créée une seule fois (étapes plus bas). Ce qui passe par lui dépend de leur service et des règles des marques, qui peuvent changer. Les connexions arrivent depuis le profil de l’app : tu peux t’en passer, ou les couper quand tu veux.</p>
 <h2>Ce que ta montre ou ton GPS permet</h2>
 <p>Selon ton matériel, tu n’as pas exactement les mêmes fonctions. Ce n’est pas un défaut de l’app : chaque marque décide de ce qu’elle ouvre aux applications extérieures. <strong>Historique avant l’app</strong> : retrouver les sorties faites avant d’installer Bivouak. <strong>Activités</strong> : récupérer tes sorties au fil de l’eau. <strong>Séances</strong> : envoyer tes séances planifiées vers l’appareil.</p>
 <h3>Montres</h3><div class="tw"><table class="compat"><thead><tr><th>Matériel</th><th>Historique avant l’app</th><th>Activités</th><th>Séances</th></tr></thead><tbody>
@@ -343,6 +379,20 @@ conn = f"""<section class="pagehead" style="--bg:url(img/band-sunrise.jpg)"><div
 </tbody></table></div>
 <p class="small">✅ oui · ❌ non · ❓ à confirmer : nous n’avons pas de source ou de test suffisant, donc nous préférons ne rien promettre. Sans connexion, Bivouak reste utilisable : tu saisis tes sorties à la main ou tu les enregistres avec le Tracker.</p>
 <p class="small">Sources : <a href="https://www.intervals.icu/integrations/" rel="noopener">Intervals.icu, intégrations</a> · <a href="https://docs.intervalcoach.app/articles/9507601-syncing-workouts-to-your-devices-and-apps" rel="noopener">IntervalCoach, synchronisation des séances</a> · <a href="https://forum.intervals.icu/t/best-way-to-sync-data-collected-from-wahoo/113409" rel="noopener">forum Intervals.icu, Wahoo</a> · <a href="https://forum.intervals.icu/t/health-sync-now-supports-intervals-icu/92287" rel="noopener">forum Intervals.icu, Health Sync</a> · <a href="https://www.adaptcycling.com/guides/intervals-icu-karoo-workout-sync" rel="noopener">Adapt Cycling, Karoo</a>. Ces services peuvent changer sans préavis.</p>
+<h2 id="cle">Où trouver ta clé personnelle ?</h2>
+<p>Garmin Connect et Intervals.icu demandent une clé personnelle, qui se crée une seule fois sur leur site (le plus simple : depuis un ordinateur). Les captures ci-dessous ont leurs données personnelles masquées, et les repères 1, 2, 3 suivent les étapes.</p>
+<h3>Garmin Connect</h3>
+<ol><li>Sur <a href="https://connect.garmin.com/app/settings/personalApiToken" rel="noopener" target="_blank">connect.garmin.com</a>, touche ta photo de profil, en haut à droite.</li>
+<li>Dans le menu, choisis « Paramètres ».</li>
+<li>Dans la liste à gauche, choisis « Clé API personnelle », puis crée ta clé et copie-la dès qu’elle s’affiche.</li></ol>
+<p><img src="img/guide-garmin.jpg" alt="Garmin Connect : 1 photo de profil, 2 Paramètres, 3 Clé API personnelle" width="1400" height="823" loading="lazy" style="max-width:100%;height:auto;border-radius:12px;border:1px solid rgba(255,255,255,.18)"></p>
+<p class="small">Si tu as déjà une clé, Garmin ne l’affiche plus : il faut la supprimer, puis en créer une nouvelle.</p>
+<h3>Intervals.icu</h3>
+<ol><li>Sur <a href="https://intervals.icu/settings" rel="noopener" target="_blank">intervals.icu</a>, ouvre le menu puis « Paramètres » (« Settings » si le site est en anglais).</li>
+<li>Descends jusqu’à « Paramètres développeur » (« Developer Settings »).</li>
+<li>À côté de « Clé API », touche le petit crayon : tu peux y créer ta clé. Copie-la. L’« ID de l’athlète » juste à côté commence par un i ; dans Bivouak, tu peux le recopier ou laisser le champ vide.</li></ol>
+<p><img src="img/guide-intervals.jpg" alt="Intervals.icu : 1 Paramètres, 2 Paramètres développeur, 3 Clé API" width="1400" height="786" loading="lazy" style="max-width:100%;height:auto;border-radius:12px;border:1px solid rgba(255,255,255,.18)"></p>
+<p class="small">Dans l’app, ces mêmes étapes sont rappelées à l’endroit où tu colles ta clé. La clé est conservée dans le trousseau de ton iPhone.</p>
 <h2>Un grand merci à Intervals.icu</h2>
 <p>Intervals.icu est une plateforme indépendante, construite et entretenue avec soin, qui met à disposition de tous ces fonctionnalités. Nous l’utilisons nous-mêmes, et nous lui sommes très reconnaissants : merci à son créateur et à sa communauté. Sans elle, relier autant de marques serait hors de portée d’une petite application sans serveur. Si tu t’en sers, n’hésite pas à la soutenir : <a href="https://intervals.icu" rel="noopener">intervals.icu</a>.</p>
 <h2>Comment ça pourrait évoluer</h2>
@@ -412,13 +462,14 @@ FAQ_SECTIONS = [
  ]),
  ("Montres, capteurs et connexions", [
   ("Est-ce compatible avec ma montre ?", "Garmin : tes activités reviennent via une clé personnelle Garmin Connect. Apple Watch : les séances partent directement vers l’app Entraînement. Coros, Polar, Suunto, Wahoo, Zwift, Strava : via Intervals.icu. Le détail, marque par marque, est sur la page <a href=\"connexions.html\">Connexions</a>."),
+  ("Où trouve-t-on la clé personnelle Garmin ou Intervals.icu ?", "Elle se crée une seule fois sur le site du service, avec des captures pas à pas sur la page <a href=\"connexions.html#cle\">Connexions</a>. L’app rappelle aussi ces étapes à l’endroit où tu la colles."),
   ("Puis-je l’utiliser sans montre ?", "Oui. Le Tracker GPS du téléphone enregistre tes sorties, le home trainer se pilote en Bluetooth et tu peux saisir une séance à la main. Les connexions évitent de la saisie, elles ne sont jamais obligatoires."),
-  ("Faut-il un compte Intervals.icu ?", "Non, c’est facultatif. Il sert seulement à relier des marques qui n’ouvrent pas d’accès direct aux petites applications."),
+  ("Faut-il un compte Intervals.icu ?", "Non, Bivouak fonctionne sans. Intervals.icu sert à relier les marques qui n’ouvrent pas d’accès direct aux petites applications (Coros, Polar, Suunto, Wahoo, Zwift, Strava) et permet aussi de bâtir ses séances là-bas pour les importer dans Bivouak. Il demande un compte chez eux et une clé personnelle. Le détail est sur la page <a href=\"connexions.html#intervals\">Connexions</a>."),
   ("Quels capteurs sont pris en charge ?", "Les capteurs Bluetooth de puissance, de cadence et de fréquence cardiaque, et les home trainers compatibles. Écris-nous si le tien pose problème : la page <a href=\"assistance.html\">Assistance</a> dit comment."),
  ]),
  ("Plan d’entraînement et nutrition", [
   ("Comment mon plan est-il construit ?", "Par des règles écrites, lisibles et calculées sur ton iPhone, à partir de ton objectif, de ton niveau, de tes disponibilités et de ce que tu fais vraiment. Il évolue avec toi : on ne rattrape pas les séances perdues, on garde le cap."),
-  ("Puis-je modifier mon plan ?", "Oui : déplacer, alléger ou remplacer une séance, créer les tiennes, déclarer une séance faite sans montre, signaler une blessure ou une indisponibilité."),
+  ("Puis-je modifier mon plan ?", "Oui : déplacer, alléger ou remplacer une séance, créer les tiennes, déclarer une séance faite sans montre, signaler une maladie, une blessure ou une fatigue, ou déclarer une indisponibilité (vacances, déplacement, séminaire)."),
   ("L’app gère-t-elle la nutrition ?", "Oui : un frigo de produits (gels, barres, boissons, électrolytes, eau), des repères de glucides et d’eau selon la durée de la séance, un plan de nutrition pour ta course. Ce sont des repères à tester à l’entraînement, pas des prescriptions."),
   ("L’app remplace-t-elle un entraîneur ou un médecin ?", "Non. Elle n’est pas un dispositif médical. Consulte un médecin avant de reprendre ou d’intensifier une pratique."),
  ]),
