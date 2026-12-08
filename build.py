@@ -4,7 +4,7 @@ import re, os, html, json
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 MAT = os.path.join(HERE, "..", "Material", "Bivouak")
-SRC = os.path.expanduser("~/mnt/EnduroHub²/EnduroHub/UserGuide.swift")
+SRC = os.path.join(HERE, "..", "V2-MVP_Claude", "EnduroHub²", "EnduroHub", "UserGuide.swift")
 IMG = os.path.join(HERE, "img"); os.makedirs(IMG, exist_ok=True)
 CONTACT = "contact@bivouakendurance.com"
 BETA_HREF = "mailto:" + CONTACT + "?subject=Je%20veux%20%C3%AAtre%20b%C3%AAta-testeur%20de%20Bivouak%20Endurance&body=Bonjour%2C%0A%0AJe%20voudrais%20faire%20partie%20des%20b%C3%AAta-testeurs%20de%20Bivouak%20Endurance%20%28TestFlight%29.%0A%0AMon%20pr%C3%A9nom%20%3A%0AMon%20mod%C3%A8le%20d%27iPhone%20%3A%0AMon%20sport%20principal%20%3A%0AL%27adresse%20e-mail%20de%20mon%20identifiant%20Apple%20%28pour%20recevoir%20l%27invitation%29%20%3A%0A%0AJ%27ai%20lu%20et%20j%27accepte%20la%20charte%20du%20b%C3%AAta-testeur%20%28https%3A//bivouakendurance.com/beta.html%29.%20En%20r%C3%A9sum%C3%A9%20%3A%0A-%20version%20de%20test%20fournie%20en%20l%27%C3%A9tat%2C%20avec%20des%20erreurs%20possibles%20%3B%0A-%20b%C3%A9n%C3%A9volat%20%3A%20aucune%20r%C3%A9mun%C3%A9ration%20ni%20droit%20sur%20l%27application%2C%20son%20code%20ou%20ses%20revenus%20%3B%0A-%20mes%20retours%20peuvent%20%C3%AAtre%20utilis%C3%A9s%20librement%20%3B%0A-%20je%20ne%20diffuse%20rien%20avant%20la%20sortie%20officielle%20%3B%0A-%20en%20%C3%A9change%2C%20j%27aurai%20acc%C3%A8s%20gratuitement%20%C3%A0%20la%20version%20d%C3%A9finitive%20%3B%0A-%20mon%20adresse%20ne%20sert%20qu%27%C3%A0%20l%27invitation%20TestFlight.%0A%0AMerci%20%21"
