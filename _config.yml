@@ -1,0 +1,8 @@
+exclude:
+  - build.py
+  - contenu_pages.py
+  - courses.json
+  - materiel.json
+  - "*.bak*"
+  - "*.py"
+  - "_backups*"
