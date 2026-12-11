@@ -107,3 +107,30 @@ main .muted{color:var(--mutedl)}.hero .muted,.pagehead .muted,.band-photo .muted
 .top nav a.navbeta{color:#fff;border:1px solid var(--accent2);border-radius:99px;padding:1px 12px}
 .navbtn{display:none;font:inherit;font-size:15px;font-weight:600;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.4);border-radius:10px;padding:6px 14px;cursor:pointer}
 @media(max-width:800px){.top.js .navbtn{display:block}.top.js nav{display:none;width:100%;flex-direction:column;gap:2px;padding:6px 0 10px}.top.js.open nav{display:flex}.top.js nav a{font-size:17px;padding:8px 2px}.top.js nav a.navbeta{align-self:flex-start;margin-top:6px;padding:6px 14px}}
+
+.pk{position:relative;display:inline-block;flex:0 0 auto}.pk img{width:100%;height:100%;border-radius:23%;border:3px solid var(--pc);box-sizing:border-box}
+.pkdot{position:absolute;right:-6%;bottom:-6%;width:42%;height:42%;border-radius:50%;background:var(--pc);color:#0d1626;border:2px solid #fff;display:flex;align-items:center;justify-content:center}.pkdot svg{width:64%;height:64%}
+.pkgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:22px}
+.pkcard{display:flex;flex-direction:column;background:#fff;border-radius:18px;padding:22px;text-decoration:none;color:var(--text);border-top:5px solid var(--pc);box-shadow:0 1px 3px rgba(20,30,50,.08),0 8px 24px rgba(20,30,50,.05);transition:transform .15s}.pkcard:hover{transform:translateY(-3px)}
+.pkcard h3{margin:14px 0 6px;font-size:21px}.pkcard p{margin:0;font-size:15px;color:#4a5568}.pkcard .pkprice{margin-top:auto;padding-top:12px;font-weight:700;color:var(--text)}
+.pkstory{padding:64px 0;background:var(--navy);color:#fff;border-top:4px solid var(--pc)}.pkstory.alt{background:var(--navy2)}
+.pkin{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:40px;align-items:center}.pkstory p{color:#cdd6e4}.pkstory .eyebrow{color:var(--pc);margin:0}.pkstory h2{margin:2px 0 0}
+.pkhead{display:flex;gap:18px;align-items:center;margin-bottom:16px}.pkline{font-size:19px;color:#fff!important}.pkstory ul.ticks li{color:#e9edf4}.pkstory ul.ticks li:before{color:var(--pc)}
+.pkfoot{margin-top:16px;color:#fff!important}
+.pkchip{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.03em;padding:2px 10px;border-radius:99px;border:1.5px solid var(--pc);color:var(--text)!important;text-decoration:none;margin:0 6px 6px 0;background:#fff}.pkchip.free{--pc:#9aa7bb}
+.ladder{display:flex;flex-direction:column;gap:14px;margin:24px auto 10px;max-width:780px}.lrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
+.lstep{background:#fff;border-radius:14px;padding:10px 18px;border-left:5px solid var(--pc);box-shadow:0 1px 3px rgba(20,30,50,.08);text-align:center;font-weight:600;line-height:1.35}.lstep b{font-size:15px;color:var(--mutedl)}
+.larr{font-weight:700;color:var(--accentd);white-space:nowrap}.larr:before{content:"→ ";}
+.pkt td,.pkt th{text-align:center}.pkt tbody th{text-align:left}
+.pkbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+@media(max-width:860px){.pkin{grid-template-columns:minmax(0,1fr)}.pkin .trfig{max-width:240px;margin:0 auto}}
+
+table.compat{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 3px rgba(20,30,50,.08);font-size:15px;margin:10px 0 16px}
+table.compat th,table.compat td{padding:9px 12px;border-bottom:1px solid #eee6d8;vertical-align:top}table.compat thead th{background:var(--navy);color:#fff;font-weight:600;white-space:nowrap}
+table.compat .c-y{color:#1f7a3a;font-weight:700}table.compat .c-n{color:#a3acb9}table.compat .rem{display:block;font-weight:400;font-size:13px;color:var(--mutedl)}
+.pkt thead th{text-align:center}.pkt thead th:first-child{text-align:left}
+
+.pkstory ul.ticks{columns:1;display:block;padding:0}.pkstory ul.ticks li{border:0;padding:3px 0 3px 26px}
+.pkprices td{font-weight:700;white-space:nowrap}
+.trfig.port .phone{max-width:270px;margin:0 auto}.tr .wrap:has(.trfig.port){grid-template-columns:minmax(0,1fr) 300px}@media(max-width:860px){.tr .wrap:has(.trfig.port){grid-template-columns:minmax(0,1fr)}}
+.iasteps{margin:14px 0 16px;padding-left:22px}.iasteps li{margin:0 0 10px}.iasteps strong{color:#fff}
