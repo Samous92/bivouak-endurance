@@ -98,7 +98,7 @@ ul.ticks{list-style:none;padding:0;margin:0;columns:2 340px;column-gap:34px}ul.t
 @media(min-width:900px){.home-band{height:min(44.5vw,78vh);min-height:320px;background-position:center bottom}}
 
 /* Audit 2026-12-09 : contrastes (AA), bouton principal, menu mobile */
-.hero a:not(.ghost):not(.btn),.pagehead a,.band-photo a:not(.ghost),.tr a,.shots a,.brick.wide a,.vend a{color:var(--accent2)}
+.hero a:not(.ghost):not(.btn),.pagehead a:not(.cat-chips a),.band-photo a:not(.ghost),.tr a,.shots a,.brick.wide a,.vend a{color:var(--accent2)}
 a.plink .more,.xcards .fmt,.tag,ul.ticks li:before{color:var(--accentd)}
 main .muted{color:var(--mutedl)}.hero .muted,.pagehead .muted,.band-photo .muted,.shots .muted,.tr .muted{color:var(--muted)}
 .btn{display:inline-block;padding:12px 24px;border-radius:12px;background:var(--accentd);border:1.5px solid var(--accentd);color:#fff!important;text-decoration:none;font-weight:700}.btn:hover,.btn:focus-visible{background:#7f4116;border-color:#7f4116}
@@ -127,8 +127,9 @@ main .muted{color:var(--mutedl)}.hero .muted,.pagehead .muted,.band-photo .muted
 
 table.compat{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 3px rgba(20,30,50,.08);font-size:15px;margin:10px 0 16px}
 table.compat th,table.compat td{padding:9px 12px;border-bottom:1px solid #eee6d8;vertical-align:top}table.compat thead th{background:var(--navy);color:#fff;font-weight:600;white-space:nowrap}
-table.compat tr.pkth th{background:#f1e9dc;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#7a4a22;padding-top:12px}table.compat .c-y{color:#1f7a3a;font-weight:700}table.compat .c-n{color:#a3acb9}table.compat .rem{display:block;font-weight:400;font-size:13px;color:var(--mutedl)}
+table.compat tr.pkth th{background:#f1e9dc;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#7a4a22;padding-top:12px}table.compat .c-y{color:#1f7a3a;font-weight:700}table.compat .c-n{color:var(--mutedl)}table.compat .rem{display:block;font-weight:400;font-size:13px;color:var(--mutedl)}
 .pkt thead th{text-align:center}.pkt thead th:first-child{text-align:left}
+@media(max-width:560px){table.pkt td,table.pkt th{padding:10px 5px;font-size:13px}table.pkt tbody th[scope=row],table.pkt thead th:first-child{padding-left:10px}table.pkt td{font-size:12px}}
 
 .pkstory ul.ticks{columns:1;display:block;padding:0}.pkstory ul.ticks li{border:0;padding:3px 0 3px 26px}
 .pkprices td{font-weight:700;white-space:nowrap}
