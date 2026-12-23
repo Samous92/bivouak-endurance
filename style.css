@@ -127,7 +127,7 @@ main .muted{color:var(--mutedl)}.hero .muted,.pagehead .muted,.band-photo .muted
 
 table.compat{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 3px rgba(20,30,50,.08);font-size:15px;margin:10px 0 16px}
 table.compat th,table.compat td{padding:9px 12px;border-bottom:1px solid #eee6d8;vertical-align:top}table.compat thead th{background:var(--navy);color:#fff;font-weight:600;white-space:nowrap}
-table.compat .c-y{color:#1f7a3a;font-weight:700}table.compat .c-n{color:#a3acb9}table.compat .rem{display:block;font-weight:400;font-size:13px;color:var(--mutedl)}
+table.compat tr.pkth th{background:#f1e9dc;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#7a4a22;padding-top:12px}table.compat .c-y{color:#1f7a3a;font-weight:700}table.compat .c-n{color:#a3acb9}table.compat .rem{display:block;font-weight:400;font-size:13px;color:var(--mutedl)}
 .pkt thead th{text-align:center}.pkt thead th:first-child{text-align:left}
 
 .pkstory ul.ticks{columns:1;display:block;padding:0}.pkstory ul.ticks li{border:0;padding:3px 0 3px 26px}
